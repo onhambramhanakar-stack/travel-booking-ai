@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Booking AI Project Overview</title>
+    <style>
+      :root {
+        --ink: #10233d;
+        --ink-soft: #40536c;
+        --line: #d6e0eb;
+        --paper: #ffffff;
+        --mist: #f3f7fb;
+        --sun: #f47c20;
+        --sun-soft: #fff1e6;
+        --sea: #127ea5;
+        --sea-soft: #eaf7fb;
+        --slate: #5b6675;
+      }
+
+      @page {
+        size: A4;
+        margin: 18mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: var(--ink);
+        background: #e9eff6;
+      }
+
+      .sheet {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 22px 36px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 30px 30px 26px;
+        background:
+          radial-gradient(circle at top right, rgba(18, 126, 165, 0.16), transparent 30%),
+          radial-gradient(circle at top left, rgba(244, 124, 32, 0.18), transparent 28%),
+          linear-gradient(135deg, #ffffff, #f8fbfe 55%, #eef6fb);
+        box-shadow: 0 24px 60px rgba(16, 35, 61, 0.08);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--sun-soft);
+        color: #a04e0f;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 16px 0 10px;
+        font-size: 34px;
+        line-height: 1.08;
+      }
+
+      .subtitle {
+        margin: 0;
+        max-width: 760px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+      }
+
+      .meta {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--slate);
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px 16px 14px;
+        background: rgba(255, 255, 255, 0.84);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--ink-soft);
+      }
+
+      .section {
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 24px 24px 20px;
+        background: var(--paper);
+        box-shadow: 0 18px 46px rgba(16, 35, 61, 0.06);
+        break-inside: avoid;
+      }
+
+      .section h2 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        color: var(--ink);
+      }
+
+      .section p.lead {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+
+      .grid-two {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 16px;
+      }
+
+      .grid-two > div,
+      .grid-three > div {
+        min-width: 0;
+      }
+
+      .grid-three {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .note-card,
+      .mini-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px 16px 14px;
+        background: linear-gradient(180deg, #ffffff, #fbfdff);
+      }
+
+      .note-card.sun {
+        background: linear-gradient(180deg, #fffaf4, #fff4e9);
+      }
+
+      .note-card.sea {
+        background: linear-gradient(180deg, #f4fbfd, #edf8fb);
+      }
+
+      .card-label {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--sea);
+      }
+
+      .mini-card h3,
+      .note-card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+
+      .mini-card p,
+      .note-card p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      thead {
+        display: table-header-group;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 10px 11px;
+        vertical-align: top;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      th {
+        background: #edf4fb;
+        color: var(--ink);
+        text-align: left;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      td code,
+      .mono {
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 11px;
+      }
+
+      .tight td,
+      .tight th {
+        font-size: 11.5px;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .flow-step {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        background: linear-gradient(180deg, #ffffff, #f9fcff);
+      }
+
+      .flow-step strong {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        margin-bottom: 10px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: #fff;
+        font-size: 13px;
+      }
+
+      .flow-step h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+
+      .flow-step p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+      }
+
+      .footer-note {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: var(--mist);
+        border: 1px solid var(--line);
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+      }
+
+      .page-break {
+        break-before: page;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        .sheet {
+          max-width: none;
+          padding: 0;
+        }
+
+        .hero,
+        .section {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <section class="hero">
+        <div class="eyebrow">Project PDF</div>
+        <h1>Travel Booking AI Project Overview</h1>
+        <p class="subtitle">
+          This document explains the current project structure, core components, frameworks,
+          languages, data model, and AI recommendation workflow used in the
+          <strong>Travel Booking AI</strong> application.
+        </p>
+        <p class="meta">Generated from the current workspace on June 2, 2026</p>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <strong>5</strong>
+            <span>Routed frontend pages</span>
+          </div>
+          <div class="stat">
+            <strong>7</strong>
+            <span>Reusable AI UI components</span>
+          </div>
+          <div class="stat">
+            <strong>7</strong>
+            <span>Backend API endpoints</span>
+          </div>
+          <div class="stat">
+            <strong>100</strong>
+            <span>Travel packages in catalog</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Project Snapshot</h2>
+        <p class="lead">
+          The project is a full-stack AI-assisted travel booking platform. It combines a
+          React-based commercial frontend, an Express backend, a FastAPI AI service, and a
+          MySQL user database. The system is designed to help clients search, compare, and
+          receive summarized hotel recommendations in a visually interactive booking workspace.
+        </p>
+
+        <div class="grid-two">
+          <div class="note-card sun">
+            <p class="card-label">Primary Goal</p>
+            <h3>Client-ready travel recommendations</h3>
+            <p>
+              The product helps users build destination briefs, compare hotel packages, view AI
+              summaries, and surface the best-fit commercial recommendation for each trip.
+            </p>
+          </div>
+          <div class="note-card sea">
+            <p class="card-label">Core Stack</p>
+            <h3>React, Node.js, Python, MySQL</h3>
+            <p>
+              The UI lives in React, the API and integrations run in Node.js with Express, the AI
+              summary service runs in Python with FastAPI, and user account data is stored in MySQL.
+            </p>
+          </div>
+        </div>
+
+        <table class="tight" style="margin-top: 16px">
+          <thead>
+            <tr>
+              <th style="width: 28%">Area</th>
+              <th>Current implementation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Project type</td>
+              <td>AI-assisted travel booking and recommendation platform</td>
+            </tr>
+            <tr>
+              <td>Frontend stack</td>
+              <td>React SPA with JSX, React Router, Tailwind CSS, and interactive UI libraries</td>
+            </tr>
+            <tr>
+              <td>Backend stack</td>
+              <td>Express API with login, Google verification, package ranking, and Razorpay order creation</td>
+            </tr>
+            <tr>
+              <td>AI service</td>
+              <td>FastAPI endpoint returning trip briefs, client summaries, and module labels</td>
+            </tr>
+            <tr>
+              <td>Data layer</td>
+              <td>MySQL for users plus a JSON package catalog for recommendation data</td>
+            </tr>
+            <tr>
+              <td>Main languages</td>
+              <td>JavaScript, JSX, Python, SQL, CSS, and JSON</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section page-break">
+        <h2>Architecture Overview</h2>
+        <p class="lead">
+          The application follows a layered full-stack structure. The React frontend manages user
+          interaction and visual presentation, the Express backend coordinates authentication and
+          business endpoints, the FastAPI service generates AI planning text, and the data layer
+          combines persistent MySQL records with a JSON-based recommendation catalog.
+        </p>
+
+        <div class="grid-three">
+          <div class="mini-card">
+            <p class="card-label">Frontend UI</p>
+            <h3>React single-page app</h3>
+            <p>
+              Renders the landing page, authentication screens, dashboard, and interactive planner.
+            </p>
+          </div>
+          <div class="mini-card">
+            <p class="card-label">Backend API</p>
+            <h3>Express service layer</h3>
+            <p>
+              Handles login, Google verification, package ranking, payment order creation, and AI bridging.
+            </p>
+          </div>
+          <div class="mini-card">
+            <p class="card-label">AI Service</p>
+            <h3>FastAPI planner service</h3>
+            <p>
+              Produces AI trip briefs, client summaries, and planning module names for the frontend.
+            </p>
+          </div>
+        </div>
+
+        <table style="margin-top: 16px">
+          <thead>
+            <tr>
+              <th style="width: 16%">Layer</th>
+              <th style="width: 23%">Technology</th>
+              <th style="width: 34%">Responsibility</th>
+              <th>Key files</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frontend UI</td>
+              <td>React 18, JSX, React Router, Tailwind CSS</td>
+              <td>Renders the product pages and booking workflow.</td>
+              <td class="mono">frontend/src/App.js<br />frontend/src/pages/*.jsx</td>
+            </tr>
+            <tr>
+              <td>AI interface</td>
+              <td>Reusable JSX components, react-parallax-tilt, react-icons</td>
+              <td>Builds live summaries, spotlight cards, filters, and package exploration.</td>
+              <td class="mono">frontend/src/components/ai/*.jsx</td>
+            </tr>
+            <tr>
+              <td>Backend API</td>
+              <td>Express 5, MySQL2, Axios, Razorpay</td>
+              <td>Runs account endpoints, recommendations, payment order creation, and service integration.</td>
+              <td class="mono">backend/server.js</td>
+            </tr>
+            <tr>
+              <td>Google verification</td>
+              <td>Node Web Crypto and JWKS fetch logic</td>
+              <td>Verifies Google ID tokens without the <span class="mono">google-auth-library</span> package.</td>
+              <td class="mono">backend/googleIdToken.js</td>
+            </tr>
+            <tr>
+              <td>AI service</td>
+              <td>FastAPI and Pydantic</td>
+              <td>Creates AI trip briefs, summaries, and named modules.</td>
+              <td class="mono">ai-service/main.py</td>
+            </tr>
+            <tr>
+              <td>Storage</td>
+              <td>MySQL plus JSON dataset</td>
+              <td>Stores user accounts in MySQL and package inventory in a catalog file.</td>
+              <td class="mono">database/database.sql<br />frontend/src/data/packages.json</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Frontend Pages and Reusable Components</h2>
+        <p class="lead">
+          Routing is defined in <span class="mono">frontend/src/App.js</span>. The application
+          currently exposes five main views and a dedicated group of reusable AI planner components.
+          This split keeps the recommendation UI easier to maintain and more responsive across mobile
+          and desktop layouts.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 14%">Route</th>
+              <th style="width: 18%">Page</th>
+              <th>Role in the product</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>/</td>
+              <td>Home</td>
+              <td>Commercial landing page introducing the product and guiding users into the planner or auth flow.</td>
+            </tr>
+            <tr>
+              <td>/login</td>
+              <td>Login</td>
+              <td>User sign-in screen with Google authentication support and status messaging.</td>
+            </tr>
+            <tr>
+              <td>/register</td>
+              <td>Register</td>
+              <td>Manual registration page for new users entering the booking workspace.</td>
+            </tr>
+            <tr>
+              <td>/dashboard</td>
+              <td>Dashboard</td>
+              <td>Commercial dashboard summarizing workflow, product capabilities, and booking visibility.</td>
+            </tr>
+            <tr>
+              <td>/plan</td>
+              <td>PlanTrip</td>
+              <td>Interactive AI recommendation workspace with filters, live summaries, spotlight cards, and package exploration.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="tight" style="margin-top: 16px">
+          <thead>
+            <tr>
+              <th style="width: 21%">Reusable component</th>
+              <th style="width: 50%">Purpose</th>
+              <th>File</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AiPlannerControls</td>
+              <td>Collects destination, budget, days, client profile, scenarios, and generation actions.</td>
+              <td class="mono">frontend/src/components/ai/AiPlannerControls.jsx</td>
+            </tr>
+            <tr>
+              <td>AiSummaryStack</td>
+              <td>Shows the live recommendation summary, portfolio metrics, and AI module tags.</td>
+              <td class="mono">frontend/src/components/ai/AiSummaryStack.jsx</td>
+            </tr>
+            <tr>
+              <td>AiRecommendationSpotlight</td>
+              <td>Highlights the selected package with score, tradeoff, and AI narrative.</td>
+              <td class="mono">frontend/src/components/ai/AiRecommendationSpotlight.jsx</td>
+            </tr>
+            <tr>
+              <td>AiPackageExplorer</td>
+              <td>Responsive package browser with search, sort, filters, and mode switching.</td>
+              <td class="mono">frontend/src/components/ai/AiPackageExplorer.jsx</td>
+            </tr>
+            <tr>
+              <td>AiPackageCard</td>
+              <td>Reusable hotel package card used inside the recommendation grid.</td>
+              <td class="mono">frontend/src/components/ai/AiPackageCard.jsx</td>
+            </tr>
+            <tr>
+              <td>AiShellPanel</td>
+              <td>Shared shell wrapper that standardizes borders, spacing, and panel styling.</td>
+              <td class="mono">frontend/src/components/ai/AiShellPanel.jsx</td>
+            </tr>
+            <tr>
+              <td>AiMetricTile</td>
+              <td>Compact KPI tile for package and portfolio metrics.</td>
+              <td class="mono">frontend/src/components/ai/AiMetricTile.jsx</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section page-break">
+        <h2>Backend Endpoints and AI Flow</h2>
+        <p class="lead">
+          The backend exposes seven routes and acts as the connection layer between the React
+          client, the Python AI service, the MySQL database, Google sign-in, and Razorpay payment handling.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 12%">Method</th>
+              <th style="width: 20%">Endpoint</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>POST</td>
+              <td>/register</td>
+              <td>Creates a local user account in MySQL.</td>
+            </tr>
+            <tr>
+              <td>POST</td>
+              <td>/login</td>
+              <td>Checks local email and password credentials.</td>
+            </tr>
+            <tr>
+              <td>POST</td>
+              <td>/google-login</td>
+              <td>Verifies a Google ID token and synchronizes the user record.</td>
+            </tr>
+            <tr>
+              <td>POST</td>
+              <td>/plan</td>
+              <td>Forwards trip planning requests to FastAPI at <span class="mono">/ai-plan</span>.</td>
+            </tr>
+            <tr>
+              <td>POST</td>
+              <td>/recommendations</td>
+              <td>Filters and ranks travel packages, then returns a shortlist and summary.</td>
+            </tr>
+            <tr>
+              <td>POST</td>
+              <td>/create-order</td>
+              <td>Creates a Razorpay order object for payment handling.</td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td>/health</td>
+              <td>Reports service status for runtime checks.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 style="margin-top: 20px">AI Recommendation Workflow</h2>
+        <p class="lead">
+          The recommendation experience is shared across the browser and backend. The frontend ranks
+          packages locally for responsiveness, while the backend and Python service return supporting
+          summaries and planning text.
+        </p>
+
+        <div class="flow">
+          <div class="flow-step">
+            <strong>1</strong>
+            <h3>Trip brief input</h3>
+            <p>
+              The user opens <span class="mono">/plan</span> and enters destination, trip length,
+              budget, client type, and priority.
+            </p>
+          </div>
+          <div class="flow-step">
+            <strong>2</strong>
+            <h3>Local ranking</h3>
+            <p>
+              <span class="mono">PlanTrip.jsx</span> calls
+              <span class="mono">rankPackages()</span> so the interface can respond immediately.
+            </p>
+          </div>
+          <div class="flow-step">
+            <strong>3</strong>
+            <h3>Recommendation request</h3>
+            <p>
+              The frontend sends <span class="mono">POST /recommendations</span> to the Express backend
+              for shortlist scoring and summary generation.
+            </p>
+          </div>
+          <div class="flow-step">
+            <strong>4</strong>
+            <h3>AI plan request</h3>
+            <p>
+              The frontend also sends <span class="mono">POST /plan</span>, and Express forwards that
+              to FastAPI at <span class="mono">/ai-plan</span>.
+            </p>
+          </div>
+          <div class="flow-step">
+            <strong>5</strong>
+            <h3>Summary output</h3>
+            <p>
+              FastAPI returns an AI commercial brief, a client summary, and the planning module names
+              used in the UI.
+            </p>
+          </div>
+          <div class="flow-step">
+            <strong>6</strong>
+            <h3>Final UI merge</h3>
+            <p>
+              The planner merges those results into the spotlight card, summary stack, metric tiles,
+              and package explorer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Languages, Frameworks, and Data Model</h2>
+        <p class="lead">
+          Multiple languages are used because each layer has a different job. JavaScript and JSX power
+          the product interface and API, Python handles AI orchestration, SQL defines the database,
+          CSS styles the experience, and JSON stores package data.
+        </p>
+
+        <table class="tight">
+          <thead>
+            <tr>
+              <th style="width: 15%">Language</th>
+              <th style="width: 28%">Where it appears</th>
+              <th>Why it is used</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>JavaScript</td>
+              <td class="mono">backend/server.js<br />backend/googleIdToken.js</td>
+              <td>Runs the Node.js API, authentication logic, API integration, and general service behavior.</td>
+            </tr>
+            <tr>
+              <td>JSX</td>
+              <td class="mono">frontend/src/pages/*.jsx<br />frontend/src/components/*.jsx</td>
+              <td>Defines the React user interface, page composition, and reusable AI planner components.</td>
+            </tr>
+            <tr>
+              <td>Python</td>
+              <td class="mono">ai-service/main.py</td>
+              <td>Supports the FastAPI AI service for trip briefs, summary text, and module output.</td>
+            </tr>
+            <tr>
+              <td>SQL</td>
+              <td class="mono">database/database.sql</td>
+              <td>Creates the MySQL database and users table used by the account system.</td>
+            </tr>
+            <tr>
+              <td>CSS</td>
+              <td class="mono">frontend/src/index.css</td>
+              <td>Provides shared typography, scroll styling, and base frontend presentation.</td>
+            </tr>
+            <tr>
+              <td>JSON</td>
+              <td class="mono">frontend/src/data/packages.json</td>
+              <td>Stores the hotel package catalog used by the recommendation engine.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="tight" style="margin-top: 16px">
+          <thead>
+            <tr>
+              <th style="width: 18%">Category</th>
+              <th style="width: 33%">Frameworks and libraries</th>
+              <th>Reason in this project</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>React frontend</td>
+              <td>React 18.2, React DOM 18.2, React Router DOM 7.14</td>
+              <td>Creates the SPA architecture, routed screens, and interactive page updates.</td>
+            </tr>
+            <tr>
+              <td>Styling</td>
+              <td>Tailwind CSS 3.4, PostCSS 8.5, Autoprefixer 10.5</td>
+              <td>Provides utility-first styling and the CSS processing pipeline.</td>
+            </tr>
+            <tr>
+              <td>Client networking</td>
+              <td>Axios 1.15</td>
+              <td>Calls backend endpoints for login, recommendations, and AI planning.</td>
+            </tr>
+            <tr>
+              <td>Google auth UI</td>
+              <td>@react-oauth/google 0.13, jwt-decode 4.0</td>
+              <td>Supports Google login on the React authentication screen.</td>
+            </tr>
+            <tr>
+              <td>UI enhancement</td>
+              <td>react-icons 5.6, react-parallax-tilt 1.7</td>
+              <td>Adds iconography and interaction polish to the AI interface.</td>
+            </tr>
+            <tr>
+              <td>Node backend</td>
+              <td>Express 5.2, CORS 2.8, MySQL2 3.22, Axios 1.15</td>
+              <td>Runs REST endpoints, cross-origin access, database access, and backend-to-AI calls.</td>
+            </tr>
+            <tr>
+              <td>Payments</td>
+              <td>Razorpay 2.9</td>
+              <td>Creates payment orders for the booking checkout flow.</td>
+            </tr>
+            <tr>
+              <td>Python AI service</td>
+              <td>FastAPI with Pydantic models</td>
+              <td>Exposes the <span class="mono">/ai-plan</span> endpoint for planning text and summary modules.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table style="margin-top: 16px">
+          <thead>
+            <tr>
+              <th style="width: 22%">Store</th>
+              <th style="width: 34%">Structure</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">travel_ai.users</td>
+              <td>id, name, email, password</td>
+              <td>Stores local and Google-synchronized user accounts for login flows.</td>
+            </tr>
+            <tr>
+              <td class="mono">packages.json</td>
+              <td>id, country, destination, type, days, price, hotel, rating, image</td>
+              <td>Acts as the 100-record recommendation catalog used by the planner and backend scoring logic.</td>
+            </tr>
+            <tr>
+              <td>FastAPI request model</td>
+              <td>destination, days, budget</td>
+              <td>Defines the AI trip-brief input fields passed from Node.js to Python.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="footer-note">
+          This stack is a good fit for the product because it already separates presentation,
+          orchestration, AI service logic, and persistent user data into clear layers. That makes
+          the project easier to grow as features such as richer recommendations, more database
+          tables, booking history, or production-ready AI models are added later.
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
