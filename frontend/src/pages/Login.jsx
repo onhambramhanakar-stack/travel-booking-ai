@@ -6,13 +6,46 @@ import { useNavigate } from "react-router-dom";
 import { FaArrowRight, FaFacebookF, FaInstagram, FaRobot, FaShieldAlt } from "react-icons/fa";
 import Navbar from "../components/Navbar";
 
+const DEMO_MODE = process.env.REACT_APP_DEMO_MODE === "true";
+const DEMO_USERS_KEY = "travelai-demo-users-v1";
+
+function readDemoUsers() {
+  try {
+    const raw = localStorage.getItem(DEMO_USERS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [status, setStatus] = useState("Use Google or email to access the commercial travel workspace.");
+  const [email, setEmail] = useState(DEMO_MODE ? "demo@travelai.com" : "");
+  const [password, setPassword] = useState(DEMO_MODE ? "demo123" : "");
+  const [status, setStatus] = useState(
+    DEMO_MODE
+      ? "Interactive Demo Mode — click Login or One-Click Demo Login (demo@travelai.com / demo123)."
+      : "Use Google or email to access the commercial travel workspace."
+  );
   const navigate = useNavigate();
 
   const login = async () => {
+    if (DEMO_MODE) {
+      const normalized = email.trim().toLowerCase();
+      const users = readDemoUsers();
+      const match = users.find((u) => u.email.toLowerCase() === normalized && u.password === password);
+      if ((normalized === "demo@travelai.com" && password === "demo123") || match) {
+        localStorage.setItem(
+          "travelai_demo_user",
+          JSON.stringify(match || { name: "Demo Traveler", email: "demo@travelai.com" })
+        );
+        setStatus("Demo login successful.");
+        navigate("/dashboard");
+      } else {
+        setStatus("Invalid email or password. Use demo@travelai.com / demo123 or register first.");
+      }
+      return;
+    }
+
     try {
       const res = await axios.post("http://localhost:5001/login", {
         email,
@@ -28,6 +61,14 @@ export default function Login() {
     } catch {
       setStatus("Server error while logging in.");
     }
+  };
+
+  const enterDemoDashboard = () => {
+    localStorage.setItem(
+      "travelai_demo_user",
+      JSON.stringify({ name: "Demo Traveler", email: "demo@travelai.com" })
+    );
+    navigate("/dashboard");
   };
 
   const handleGoogleSuccess = async (response) => {
@@ -89,6 +130,7 @@ export default function Login() {
             <div className="mt-6 space-y-4">
               <input
                 type="email"
+                value={email}
                 placeholder="Enter your email"
                 className="w-full rounded-2xl border border-white/15 bg-slate-950/70 p-3 text-white outline-none transition focus:border-orange-400"
                 onChange={(e) => setEmail(e.target.value)}
@@ -96,6 +138,7 @@ export default function Login() {
 
               <input
                 type="password"
+                value={password}
                 placeholder="Enter your password"
                 className="w-full rounded-2xl border border-white/15 bg-slate-950/70 p-3 text-white outline-none transition focus:border-orange-400"
                 onChange={(e) => setPassword(e.target.value)}
@@ -107,6 +150,15 @@ export default function Login() {
               >
                 Login with email
               </button>
+
+              {DEMO_MODE ? (
+                <button
+                  onClick={enterDemoDashboard}
+                  className="w-full rounded-2xl border border-orange-300/40 bg-white/10 py-3 font-semibold text-orange-100 transition hover:bg-white/20"
+                >
+                  One-Click Demo Dashboard
+                </button>
+              ) : null}
             </div>
 
             <div className="my-6 text-center text-sm text-slate-300">

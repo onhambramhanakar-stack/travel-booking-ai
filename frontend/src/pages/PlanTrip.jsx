@@ -157,6 +157,18 @@ export default function PlanTrip() {
 
     setLoading(true);
 
+    if (process.env.REACT_APP_DEMO_MODE === "true") {
+      startTransition(() => {
+        setResults(localRanked.slice(0, 6));
+        setSummary(localSummary);
+        setAiPlan(fallbackPlan(localRanked.slice(0, 6)));
+        setSelectedId(localRanked[0]?.id || null);
+        setDisplayMode("recommended");
+      });
+      setLoading(false);
+      return;
+    }
+
     try {
       const [recommendationResponse, planResponse] = await Promise.allSettled([
         axios.post("http://localhost:5001/recommendations", form),

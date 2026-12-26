@@ -16,6 +16,25 @@ export default function Register() {
   const navigate = useNavigate();
 
   const register = async () => {
+    if (process.env.REACT_APP_DEMO_MODE === "true") {
+      if (!data.name.trim() || !data.email.trim() || !data.password) {
+        setStatus("Please fill in name, email, and password.");
+        return;
+      }
+      const key = "travelai-demo-users-v1";
+      let users = [];
+      try {
+        users = JSON.parse(localStorage.getItem(key) || "[]");
+      } catch {
+        users = [];
+      }
+      users.push({ name: data.name.trim(), email: data.email.trim().toLowerCase(), password: data.password });
+      localStorage.setItem(key, JSON.stringify(users));
+      setStatus("Registered in Demo Mode.");
+      navigate("/login");
+      return;
+    }
+
     try {
       await axios.post("http://localhost:5001/register", data);
       setStatus("Registered successfully.");
