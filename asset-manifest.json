@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/travel-booking-ai/static/css/main.16930706.css",
-    "main.js": "/travel-booking-ai/static/js/main.f86acb56.js",
+    "main.css": "/travel-booking-ai/static/css/main.06bff134.css",
+    "main.js": "/travel-booking-ai/static/js/main.092db02e.js",
     "index.html": "/travel-booking-ai/index.html",
-    "main.16930706.css.map": "/travel-booking-ai/static/css/main.16930706.css.map",
-    "main.f86acb56.js.map": "/travel-booking-ai/static/js/main.f86acb56.js.map"
+    "main.06bff134.css.map": "/travel-booking-ai/static/css/main.06bff134.css.map",
+    "main.092db02e.js.map": "/travel-booking-ai/static/js/main.092db02e.js.map"
   },
   "entrypoints": [
-    "static/css/main.16930706.css",
-    "static/js/main.f86acb56.js"
+    "static/css/main.06bff134.css",
+    "static/js/main.092db02e.js"
   ]
 }
